@@ -11,7 +11,7 @@
 [![Release](https://img.shields.io/badge/Release-v2.0.0-brightgreen?style=for-the-badge)](https://github.com/SulgX/SulgX-Panel/releases)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-blue?style=for-the-badge&logo=python)](https://www.python.org/)
 [![License](https://img.shields.io/badge/License-SulgX%20Attribution-lightgrey?style=for-the-badge)](LICENSE)
-[![Platform](https://img.shields.io/badge/Platform-Render%20%7C%20Dockfly%20%7C%20Back4app%20%7C%20Scalingo%20%7C%20Cloady-lightgrey?style=for-the-badge)](https://github.com/SulgX/SulgX-Panel)
+[![Platform](https://img.shields.io/badge/Platform-Railway%20%7C%20Render%20%7C%20Dockfly%20%7C%20Back4app%20%7C%20Scalingo%20%7C%20Cloady-lightgrey?style=for-the-badge)](https://github.com/SulgX/SulgX-Panel)
 
 > **A lightweight, self-hosted subscription management panel for VLESS, VMess, Trojan and Shadowsocks over WebSocket + TLS, with Telegram proxies (MTProto / WEB), a Telegram bot, live traffic analytics and per-user volume control.**
 >
@@ -89,11 +89,9 @@ Real screenshots of the v2.0.0 panel in all three themes (dark, blue-dark, light
 
 ### ☁️ Step 2: Choose a Platform
 
-> [!WARNING]
-> **Do not deploy or test this panel on Railway.** Railway limits accounts running this panel.
-
 All platforms listed below support **WebSocket**, can deploy directly from a **Dockerfile**, and **do not require a credit card or phone number** – only an email or GitHub account.
 
+- [**Railway**](https://railway.app/) ← Paid plan required — the free tier blocks proxies/VPNs ("Upgrade required"); upgrading to a paid plan lifts the restriction
 - [**Render**](https://render.com/) ← Free tier with persistent disks
 - [**Dockfly**](https://dockfly.app/) ← Minimal & simple
 - [**Back4app**](https://www.back4app.com/) ← Parse-based, generous free tier
@@ -112,7 +110,7 @@ All platforms listed below support **WebSocket**, can deploy directly from a **D
 |----------|---------|-------------|
 | `ADMIN_PASSWORD` | `StrongPass!123` | Panel login password (min 8 chars, uppercase, lowercase, digits). |
 | `SECRET_KEY` | `random_long_string` | Secret key used to sign JWT cookies. |
-| `DOMAIN` | `panel.example.com` | Your public domain. *Highly recommended for correct link generation.* |
+| `DOMAIN` | `sulgx.up.railway.app` | Your public domain. *Highly recommended for correct link generation.* |
 | `DB_PATH` | `/data/panel.db` | Path for the SQLite database. **Important:** If your platform supports persistent volumes (see table below), mount a volume at `/data` to keep your data safe. |
 | `PORT` | `8000` | (optional) The port your app listens on. Most platforms ignore this and use their own. |
 
@@ -125,6 +123,11 @@ All platforms listed below support **WebSocket**, can deploy directly from a **D
    Once deployed, open your app's public URL and navigate to `/panel`. Log in with the password you set in `ADMIN_PASSWORD`.
 
 ### 📌 Platform-Specific Notes
+
+**🔹 Railway**
+- Persistent volume: **Yes**. Attach a volume at mount path `/data`.
+- Keep-Alive mode: `Simple` works best.
+- Paid plan required: the free tier blocks proxies/VPNs ("Upgrade required").
 
 **🔹 Render**
 - Persistent disk: **Yes**. Attach a disk at mount path `/data`.
@@ -152,6 +155,7 @@ All platforms listed below support **WebSocket**, can deploy directly from a **D
 
 | Platform | Free Tier | WebSocket | Sleep Mode | Persistent Volume | Card Required | Phone Required |
 |----------|-----------|-----------|------------|-------------------|---------------|----------------|
+| **Railway** | Paid plan required (free tier blocks proxies/VPNs) | ✅ | No (with keep-alive) | ✅ (1 GB) | Yes | No |
 | **Render** | 750 h/month | ✅ | Yes (15 min) | ✅ (1 GB) | No | No |
 | **Dockfly** | 1 project (256 MB) | ✅ | No | ✅ | No | No |
 | **Back4app** | 0.25 CPU, 256 MB | ✅ | No | No | No | No |
