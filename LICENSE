@@ -1,16 +1,22 @@
-MIT License
+SulgX License
 
 Copyright (c) 2026 Standing In Heaven
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+of this software and associated documentation files (the "Software"), to use,
+copy, modify, merge, publish, and distribute copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to the
+following conditions:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. Attribution. Any use, redistribution, or derivative work of the Software,
+in whole or in part, must visibly credit SulgX, including the name "SulgX"
+and a link to the project repository at
+https://github.com/SulgX/SulgX-Panel. The credit must appear wherever the
+Software, its copies, or its derivatives are presented or distributed,
+including in the documentation, the about section, or the source files.
+
+2. The above copyright notice and this permission notice shall be included
+in all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,

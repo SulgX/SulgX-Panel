@@ -14,3 +14,7 @@ pyyaml==6.0.2
 aiofiles>=23.2.1
 anyio==4.14.1
 python-socks[asyncio]>=2.0.0
+cryptography>=42.0.0
+starlette>=0.37.2,<0.39.0
+blake3>=0.4.0
+python-multipart>=0.0.9

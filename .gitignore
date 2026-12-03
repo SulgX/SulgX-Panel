@@ -11,11 +11,21 @@ panel.db
 *.db
 *.sqlite
 *.sqlite3
+*.wal
+*.shm
+subs_state.json
 
 .env
+*.env
+.env.*
 
 .vscode/
 .idea/
 
 logs/
 *.log
+sulgx.log
+sulgx.pid
+data/
+.sulgx-env
+initial-credentials.txt

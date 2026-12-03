@@ -1,10 +1,28 @@
-# SulgX Panel v1.1.0
-# Copy the values below into your platform's environment variables & start command.
-
 start_command = "python main.py"
 
+[meta]
+version = "2.0.0"
+branch = "Beta"
+
 [env]
-ADMIN_PASSWORD = "your-strong-password"
-SECRET_KEY = "generate-a-random-string"
+ADMIN_PASSWORD = "admin"
+SECRET_KEY = "replace-with-a-long-random-string"
 DB_PATH = "/data/panel.db"
 DOMAIN = "your-app-domain.example.com"
+PORT = "8000"
+PANEL_BIND_HOST = "127.0.0.1"
+DATABASE_URL = ""
+PROXY_ENCRYPTION_KEY = ""
+PANEL_PREFIX = ""
+PANEL_ALLOWED_ORIGINS = ""
+STEALTH_MODE = "0"
+LANDING_REDIRECT = ""
+CAMOUFLAGE_URL = ""
+SUB_FILENAME = ""
+TRUSTED_PROXY_IPS = "127.0.0.1,::1"
+PROXY_WHITELIST = ""
+SOCKS_PORT = "0"
+TG_PROXY_PORT = "0"
+HTTP_PROXY_PORT = "0"
+TG_PROXY_SECRET = ""
+TG_WEB_SECRET = ""

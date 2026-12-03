@@ -1,3 +1,232 @@
+<p align="center">
+  <img src="img/SulgX.png" alt="SulgX" width="720" />
+</p>
+
+<p align="center">
+  <a href="README-fa.md">🇮🇷 فارسی</a>
+</p>
+
+# SulgX Panel v2.0.0
+
+[![Release](https://img.shields.io/badge/Release-v2.0.0-brightgreen?style=for-the-badge)](https://github.com/SulgX/SulgX-Panel/releases)
+[![Python](https://img.shields.io/badge/Python-3.11%2B-blue?style=for-the-badge&logo=python)](https://www.python.org/)
+[![License](https://img.shields.io/badge/License-SulgX%20Attribution-lightgrey?style=for-the-badge)](LICENSE)
+[![Platform](https://img.shields.io/badge/Platform-Railway%20%7C%20Render%20%7C%20Dockfly%20%7C%20Back4app%20%7C%20Scalingo%20%7C%20Cloady-lightgrey?style=for-the-badge)](https://github.com/SulgX/SulgX-Panel)
+
+> **A lightweight, self-hosted subscription management panel for VLESS, VMess, Trojan and Shadowsocks over WebSocket + TLS, with Telegram proxies (MTProto / WEB), a Telegram bot, live traffic analytics and per-user volume control.**
+>
+> Built entirely in a single Python file, with an embedded web panel and a SQLite database. Deploy it on any single-port host, open the panel, create an inbound, and share the subscription link — clients connect over standard WebSocket + TLS on port 443.
+
+---
+
+## 🎨 Highlights
+
+**SulgX Panel v2.0.0 — server management, one dashboard for everything**
+
+![SulgX Panel v2.0.0 — Server Management](docs/posters/poster-1-dashboard.jpg)
+
+**Multi-protocol — VLESS, VMess, Trojan, Shadowsocks, WEB, MTProto, SOCKS5, HTTP**
+
+![Multi-Protocol](docs/posters/poster-2-protocols.jpg)
+
+**Telegram bot — MTProto & WEB proxies, managed from the panel**
+
+![Telegram Bot](docs/posters/poster-3-telegram.jpg)
+
+**Live monitoring — traffic and volume counters, online users, three themes**
+
+![Live Monitoring](docs/posters/poster-4-monitoring.jpg)
+
+---
+
+## ✨ Key Features
+
+### 🔐 Security & Access
+- **Robust Authentication:** JWT-based sessions with HTTP-only, secure cookies.
+- **Anti-Brute Force:** Per-IP login lockout and rate limiting on logins and API calls.
+- **CSRF Protection:** Full cross-site request forgery protection across the panel.
+- **Encrypted Secrets:** Proxy passwords stored encrypted; secrets masked in the UI.
+- **Audit Logging:** Login attempts logged with IP, user agent and result.
+
+### 📡 Protocols & Inbounds
+- **VLESS, VMess, Trojan, Shadowsocks (AEAD 2022)** over WebSocket / XHTTP + TLS.
+- **Full Lifecycle:** Create, edit, toggle, and safely delete inbounds.
+- **Granular Control:** Per-inbound traffic limits, expiration, max connections and IP limits.
+- **Advanced Routing:** Custom path, SNI, host, TLS fingerprint, Fragment and ECH per inbound.
+- **Built-in DoH:** DNS-over-HTTPS relay, including ECH record lookup with resolver pinning.
+
+### 💬 Telegram Proxies & Bot
+- **MTProto and WEB proxies** on the panel's own domain, with per-user secrets — the WEB proxy runs over WebSocket on port 443 with the help of telemt.
+- **Smart Telegram Bot:** Bilingual (EN/FA), creates and revokes inbounds, sends traffic, expiry and quota alerts, and tests proxies from the panel.
+- **DC Reachability Probe:** Check Telegram data-center reachability from the panel.
+
+### 📊 Real-Time Analytics
+- **Live Speed Engine:** Real upload/download speed per session, in the dashboard and in Active Users.
+- **Volume Counter:** Per-inbound and per-user used / limit / remaining traffic, always in agreement.
+- **Online Users:** Live connected users, devices and sessions from a single snapshot.
+- **Dynamic Metrics:** 24-hour traffic bars and usage distribution by protocol.
+
+### 🔗 Subscriptions & Sharing
+- **Per-inbound and group subscription links**, standard JSON configs, and subscription links for popular clients.
+- **Clean IP & Safe Scanner:** Clean-IP lists, a safe port-443 scanner, and proxy lines with testing.
+- **Three Themes:** Dark, blue-dark and light, with correct RTL/LTR layout in English and Persian.
+- **Intelligent Keep-Alive (Anti-Sleep):** Dual-mode keep-alive pings keep the panel awake on free hosts.
+
+---
+
+## 🚀 Quick Start & Deployment
+
+> [!NOTE]
+> The project runs natively through its **Dockerfile**. Simply fork the repo, set your environment variables, and let the platform build it for you.
+> No manual start commands or Gunicorn configuration are required for the recommended platforms.
+
+### 🍴 Step 1: Fork & Configure
+
+1. Fork this repository to your own GitHub account.
+2. (Optional) For maximum stability, you can pin your deployments to the **release tag** `v2.0.0` instead of the `Beta` branch.
+
+### ☁️ Step 2: Choose a Platform
+
+All platforms listed below support **WebSocket**, can deploy directly from a **Dockerfile**, and **do not require a credit card or phone number** – only an email or GitHub account.
+
+- [**Railway**](https://railway.app/) ← Top recommendation (free credit, persistent volumes)
+- [**Render**](https://render.com/) ← Free tier with persistent disks
+- [**Dockfly**](https://dockfly.app/) ← Minimal & simple
+- [**Back4app**](https://www.back4app.com/) ← Parse-based, generous free tier
+- [**Scalingo**](https://scalingo.com/) ← French PaaS, 30-day free trial
+- [**Cloady**](https://cloady.io/) ← Single-port host; the panel and the WEB proxy run on port 443 (raw TCP protocols need published raw ports)
+
+> Other platforms such as **Koyeb**, **Fly.io**, **Northflank**, or **Zeabur** also work with SulgX, but they require a credit card or phone number for registration.
+
+### 🚀 Step 3: Deploy with the Dockerfile
+
+1. **Connect your forked repo** in your chosen platform.
+2. The platform will automatically detect the included `Dockerfile` and build the application.
+3. **Environment Variables** – add the following variables in the platform's dashboard:
+
+| Variable | Example | Description |
+|----------|---------|-------------|
+| `ADMIN_PASSWORD` | `StrongPass!123` | Panel login password (min 8 chars, uppercase, lowercase, digits). |
+| `SECRET_KEY` | `random_long_string` | Secret key used to sign JWT cookies. |
+| `DOMAIN` | `sulgx.up.railway.app` | Your public domain. *Highly recommended for correct link generation.* |
+| `DB_PATH` | `/data/panel.db` | Path for the SQLite database. **Important:** If your platform supports persistent volumes (see table below), mount a volume at `/data` to keep your data safe. |
+| `PORT` | `8000` | (optional) The port your app listens on. Most platforms ignore this and use their own. |
+
+4. **Persist your data**
+
+   Platforms that support persistent volumes let you keep your database across restarts. For platforms that don't (or if you need extra safety), connect an external PostgreSQL database by setting the `DATABASE_URL` environment variable.
+
+5. **Access the panel**
+
+   Once deployed, open your app's public URL and navigate to `/panel`. Log in with the password you set in `ADMIN_PASSWORD`.
+
+### 📌 Platform-Specific Notes
+
+**🔹 Railway**
+- Persistent volume: **Yes**. Attach a volume at mount path `/data`.
+- Keep-Alive mode: `Simple` works best.
+
+**🔹 Render**
+- Persistent disk: **Yes**. Attach a disk at mount path `/data`.
+- Keep-Alive mode: `Simple`. (Render sleeps after 15 min, but the keep-alive will wake it up.)
+
+**🔹 Dockfly**
+- Persistent volume: **Yes**, but you must configure it in the service settings with mount path `/data`.
+- Keep-Alive mode: `Advanced` is strongly recommended to prevent the container from sleeping.
+
+**🔹 Back4app**
+- Persistent volume: **No**. It is recommended to set `DB_PATH` to `/tmp/panel.db` and use an external PostgreSQL (`DATABASE_URL`) for production data.
+- Keep-Alive: The free tier stays awake. `Simple` mode is sufficient.
+
+**🔹 Scalingo**
+- Persistent storage: **No** on the free trial. Use an external `DATABASE_URL` if you need permanent storage.
+- The 30-day free trial requires only an email. After the trial, the service becomes paid.
+- Keep-Alive mode: `Simple`.
+
+**🔹 Cloady**
+- The panel and the WEB proxy run on the single public port (443). MTProto, SOCKS5 and HTTP proxies need published raw TCP ports on this host.
+
+---
+
+## ☁️ Deployment Platforms
+
+| Platform | Free Tier | WebSocket | Sleep Mode | Persistent Volume | Card Required | Phone Required |
+|----------|-----------|-----------|------------|-------------------|---------------|----------------|
+| **Railway** | $5 credit/month | ✅ | No (with keep-alive) | ✅ (1 GB) | No | No |
+| **Render** | 750 h/month | ✅ | Yes (15 min) | ✅ (1 GB) | No | No |
+| **Dockfly** | 1 project (256 MB) | ✅ | No | ✅ | No | No |
+| **Back4app** | 0.25 CPU, 256 MB | ✅ | No | No | No | No |
+| **Scalingo** | 30-day free trial | ✅ | No | No | No | No |
+
+> [!NOTE]
+> Free-tier limits and pricing are subject to change. Always check the provider's official website for the most up-to-date information.
+> For platforms that do not offer persistent storage, you can connect an external PostgreSQL database by setting the `DATABASE_URL` environment variable. This will override the SQLite file and keep your data permanently safe.
+
+---
+
+## 📁 Repository Architecture
+
+| File | Purpose |
+|------|---------|
+| `main.py` | **Core application** – backend, WebSocket tunnels, and embedded HTML/JS frontend. |
+| `telegram.py` | **Telegram proxy engine** – MTProto/WEB proxy handling and bot helpers. |
+| `Dockerfile` | **Container build** – creates a slim Python 3.11 image and starts the panel. |
+| `entrypoint.sh` | **Container entrypoint** – environment setup and startup. |
+| `requirements.txt` | **Python dependencies** – pinned versions for consistent builds. |
+| `SulgX-config.toml` | **Deploy template** – default environment values. |
+| `docker-compose.yml` | **Compose deployment** – run the panel with Docker Compose. |
+| `render.yaml` | **Render blueprint** – automates deployment on Render. |
+| `Procfile` | **Start command** (optional) – if you prefer non-Docker deployment. |
+| `install.sh` | **Install helper** – setup script. |
+| `.dockerignore` / `.gitignore` | **Ignore rules** – keeps logs, caches, and the database out of version control. |
+| `static/fonts/` | **Bundled fonts** – panel fonts. |
+| `img/` | **Logo** – the SulgX logo shown above. |
+| `docs/posters/` | **Posters** – the promotional posters shown above. |
+| `README-fa.md` | **Persian version** of this README. |
+
+---
+
+## ⚖️ License
+
+SulgX Panel is released under the [SulgX License](LICENSE) — free to use, copy, modify and distribute, provided you visibly credit **SulgX** (name + link to this repository) in any use, redistribution or derivative work.
+
+---
+
+## ⚖️ Strict Disclaimer
+
+> [!WARNING]
+> **READ CAREFULLY BEFORE DEPLOYING**
+> - **Attribution Required:** Anyone who uses, copies, modifies or distributes this software must visibly credit **SulgX** (see the [SulgX License](LICENSE)).
+> - **No Platform Abuse:** Do not abuse the free tiers of cloud providers by creating multiple accounts with temporary emails.
+> - **Reporting:** If you see someone distributing this panel without crediting SulgX, please report it to the respective hosting provider.
+> - **Zero Liability:** The developer assumes absolutely **zero** liability for any damages, billing overages, or Terms of Service violations incurred. You are solely responsible for your traffic.
+
+---
+
+✨ **Change Log v2.0.0**
+
+- **Full security audit & fix round:** 114 findings from a complete code audit fixed — login lockout, CSRF protection, an independent encryption key for proxy passwords, backup secret exclusion, DoH validation, and a non-root container user.
+- **Telegram bot reliability:** Deleting or revoking an inbound now reaches the proxy child; webhook retries and verification, real pagination, per-chat language, and a server-side proxy test.
+- **Link correctness:** Expiry is now enforced on every subscription output; WebSocket/XHTTP ports are forced to the public port; IPv6 addresses are bracketed and paths are deterministic.
+- **Traffic accounting:** One unified accounting path for all traffic including WEB; remaining-volume figures now agree everywhere; each byte is charged exactly once.
+- **Live speed:** Real per-session upload/download speed for WEB and every other protocol, sampled from live counters.
+- **Live connections:** Online and connected counts now come from a single snapshot, with a true idle timeout and panel-local day/month figures.
+- **Public-domain learning restored:** Generated links carry the real panel domain again — never localhost — on hosts without a configured domain.
+- **Listener status:** The protocol cards now reflect the actual inbounds; new proxies show an active listener and a copyable link immediately.
+- **No placeholder domains:** No emitted link or subscription carries a placeholder domain anymore.
+- **Remaining volume:** The used/limit/remaining counters are computed from the effective value (including unflushed bytes) in the panel and in every output.
+- **WEB proxy data path:** Session creation, upload and download now reach the proxy child — pages open, the Telegram ping answers, and sessions appear in Active Users.
+- **WEB token links:** Token-path WEB links work again; the authorization header is passed through to the child.
+- **WEB session listing:** The session limit now matches the child, so live WEB sessions are visible.
+- **WEB quota & charging:** The quota gate no longer blocks live traffic; only bytes that were actually relayed are counted.
+- **WEB upload speed:** Upload throughput fixed with a shared connection to the proxy child — the per-batch round-trip dropped sharply.
+- **Live upload display:** Live upload speed now shows correctly in both the dashboard and Active Users.
+- **Connection dead phase fixed:** The WebSocket handshake limiter now applies only to failed attempts, so valid connections are accepted immediately — the 60–120 second dead period at connect time is gone.
+- **WEB bridge links:** Bridge links now resolve behind proxies that forward a different host; the capability is verified against every plausible public host.
+- **Shadowsocks logging:** Every Shadowsocks close now logs its reason and byte counts — no more silent EOF with no server log line.
+- **Proxy request counting:** Proxy sessions are now counted in total requests.
+- **ECH done correctly:** Live-verified ECH presets, a resolver choice (Cloudflare or Google), live validation of ECH configs, and the built-in DoH now returns and pins the ECH record for a domain.
+
 ✨ **Change Log v1.5.7**
 
 - **Keep‑Alive Fix:** Corrected a `NameError` in the simple keep‑alive loop that prevented it from running.
