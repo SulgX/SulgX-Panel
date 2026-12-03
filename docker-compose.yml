@@ -14,7 +14,7 @@ services:
       - TG_PROXY_PORT=0
       - HTTP_PROXY_PORT=0
     ports:
-      - "${PORT:-8000}:${PORT:-8000}"
+      - "${PORT:-8000}:"
     volumes:
       - sulgx-data:/data
     restart: unless-stopped
