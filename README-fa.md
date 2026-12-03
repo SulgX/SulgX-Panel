@@ -11,7 +11,7 @@
 [![Release](https://img.shields.io/badge/Release-v2.0.0-brightgreen?style=for-the-badge)](https://github.com/SulgX/SulgX-Panel/releases)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-blue?style=for-the-badge&logo=python)](https://www.python.org/)
 [![License](https://img.shields.io/badge/License-SulgX%20Attribution-lightgrey?style=for-the-badge)](LICENSE)
-[![Platform](https://img.shields.io/badge/Platform-Railway%20%7C%20Render%20%7C%20Dockfly%20%7C%20Back4app%20%7C%20Scalingo%20%7C%20Cloady-lightgrey?style=for-the-badge)](https://github.com/SulgX/SulgX-Panel)
+[![Platform](https://img.shields.io/badge/Platform-Render%20%7C%20Dockfly%20%7C%20Back4app%20%7C%20Scalingo%20%7C%20Cloady-lightgrey?style=for-the-badge)](https://github.com/SulgX/SulgX-Panel)
 
 > **پنل سبک و خودمیزبان برای مدیریت اشتراک‌های VLESS، VMess، Trojan و Shadowsocks روی WebSocket + TLS، با پروکسی‌های تلگرام (MTProto / WEB)، ربات تلگرام، آمار زندهٔ ترافیک و کنترل حجم برای هر کاربر.**
 >
@@ -89,9 +89,11 @@
 
 ### ☁️ مرحله ۲: انتخاب پلتفرم
 
+> [!WARNING]
+> **روی Railway دیپلوی یا تست نکنید.** Railway اکانت‌هایی که این پنل را اجرا می‌کنند محدود می‌کند.
+
 همهٔ پلتفرم‌های زیر از **WebSocket** پشتیبانی می‌کنند، مستقیماً از **Dockerfile** نصب می‌شوند و **به کارت بانکی یا شماره تلفن نیاز ندارند** — فقط ایمیل یا حساب گیت‌هاب کافی است.
 
-- [**Railway**](https://railway.app/) ← پیشنهاد اول (اعتبار رایگان، دیسک ماندگار)
 - [**Render**](https://render.com/) ← پلن رایگان با دیسک ماندگار
 - [**Dockfly**](https://dockfly.app/) ← ساده و کم‌حجم
 - [**Back4app**](https://www.back4app.com/) ← مبتنی بر Parse، پلن رایگان سخاوتمندانه
@@ -110,7 +112,7 @@
 |----------|---------|-------------|
 | `ADMIN_PASSWORD` | `StrongPass!123` | رمز ورود به پنل (حداقل ۸ کاراکتر، شامل حروف بزرگ، حروف کوچک و عدد). |
 | `SECRET_KEY` | `random_long_string` | کلید محرمانه برای امضای کوکی‌های JWT. |
-| `DOMAIN` | `sulgx.up.railway.app` | دامنهٔ عمومی شما. *برای ساخت درست لینک‌ها بسیار توصیه می‌شود.* |
+| `DOMAIN` | `panel.example.com` | دامنهٔ عمومی شما. *برای ساخت درست لینک‌ها بسیار توصیه می‌شود.* |
 | `DB_PATH` | `/data/panel.db` | مسیر پایگاه دادهٔ SQLite. **مهم:** اگر پلتفرم شما از دیسک ماندگار پشتیبانی می‌کند (جدول زیر)، یک Volume روی `/data` وصل کنید تا داده‌ها حفظ شوند. |
 | `PORT` | `8000` | (اختیاری) پورتی که برنامه روی آن گوش می‌دهد. بیشتر پلتفرم‌ها آن را نادیده می‌گیرند و از پورت خودشان استفاده می‌کنند. |
 
@@ -123,10 +125,6 @@
    پس از نصب، آدرس عمومی برنامه را باز کنید و به `/panel` بروید. با رمزی که در `ADMIN_PASSWORD` تنظیم کردید وارد شوید.
 
 ### 📌 نکته‌های هر پلتفرم
-
-**🔹 Railway**
-- دیسک ماندگار: **بله**. یک Volume روی مسیر `/data` وصل کنید.
-- حالت Keep-Alive: `Simple` بهترین است.
 
 **🔹 Render**
 - دیسک ماندگار: **بله**. یک دیسک روی مسیر `/data` وصل کنید.
@@ -154,7 +152,6 @@
 
 | پلتفرم | پلن رایگان | WebSocket | حالت خواب | دیسک ماندگار | کارت بانکی | شماره تلفن |
 |----------|-----------|-----------|------------|-------------------|---------------|----------------|
-| **Railway** | ۵ دلار اعتبار در ماه | ✅ | خیر (با keep-alive) | ✅ (۱ گیگابایت) | خیر | خیر |
 | **Render** | ۷۵۰ ساعت در ماه | ✅ | بله (۱۵ دقیقه) | ✅ (۱ گیگابایت) | خیر | خیر |
 | **Dockfly** | ۱ پروژه (۲۵۶ مگابایت) | ✅ | خیر | ✅ | خیر | خیر |
 | **Back4app** | ۰٫۲۵ CPU، ۲۵۶ مگابایت | ✅ | خیر | خیر | خیر | خیر |
