@@ -21,23 +21,23 @@
 
 ## 📸 تصاویر پنل
 
-تصاویر واقعی از پنل نسخهٔ ۲٫۰٫۰ (نام اینباند پنهان شده است):
+تصاویر واقعی از پنل نسخهٔ ۲٫۰٫۰ در هر سه تم (تیره، آبی‌تیره، روشن)، لایه‌لایه در یک نما (نام اینباند پنهان شده است):
 
 **صفحهٔ ورود — یک رمز عبور، پنل دوزبانه**
 
-![Login](docs/screenshots/login.png)
+![Login](docs/screenshots/login-3themes-final.png)
 
 **داشبورد — ترافیک، درخواست‌ها، زمان فعالیت، CPU و حافظه، شمار پروتکل‌ها**
 
-![Dashboard](docs/screenshots/dashboard.png)
+![Dashboard](docs/screenshots/dashboard-3themes-final.png)
 
 **اینباندها — جدول اینباندها، خطوط پروکسی و وضعیت شنونده‌ها (نام اینباند پنهان شده است)**
 
-![Inbounds](docs/screenshots/inbounds.png)
+![Inbounds](docs/screenshots/inbounds-3themes-final.png)
 
 **تلگرام — تنظیمات ربات (ربات پیکربندی نشده است)**
 
-![Telegram](docs/screenshots/telegram.png)
+![Telegram](docs/screenshots/telegram-3themes-final.png)
 
 ---
 

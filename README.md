@@ -21,23 +21,23 @@
 
 ## 📸 Panel Screenshots
 
-Real screenshots of the v2.0.0 panel (the inbound name is redacted):
+Real screenshots of the v2.0.0 panel in all three themes (dark, blue-dark, light), layered in one view (the inbound name is redacted):
 
 **Login — one password, bilingual panel**
 
-![Login](docs/screenshots/login.png)
+![Login](docs/screenshots/login-3themes-final.png)
 
 **Dashboard — traffic, requests, uptime, CPU and memory, protocol counts**
 
-![Dashboard](docs/screenshots/dashboard.png)
+![Dashboard](docs/screenshots/dashboard-3themes-final.png)
 
 **Inbounds — inbounds table, proxy lines and listener status (inbound name redacted)**
 
-![Inbounds](docs/screenshots/inbounds.png)
+![Inbounds](docs/screenshots/inbounds-3themes-final.png)
 
 **Telegram — bot settings (bot not configured)**
 
-![Telegram](docs/screenshots/telegram.png)
+![Telegram](docs/screenshots/telegram-3themes-final.png)
 
 ---
 
