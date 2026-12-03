@@ -41,6 +41,20 @@ Real screenshots of the v2.0.0 panel in all three themes (dark, blue-dark, light
 
 ---
 
+## 🎬 Installation Videos
+
+Short video guides (English, with subtitles) — all domains, IPs and passwords shown are examples.
+
+**Install on a VPS — Ubuntu, Docker, `./install.sh`, Caddy for HTTPS, raw proxy ports**
+
+<video src="img/SulgX-Panel-install-VPS.mp4" controls width="100%"></video>
+
+**Install on PaaS — fork, pick a platform, environment variables, deploy**
+
+<video src="img/SulgX-Panel-install-PaaS.mp4" controls width="100%"></video>
+
+---
+
 ## ✨ Key Features
 
 ### 🔐 Security & Access
