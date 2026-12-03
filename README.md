@@ -19,23 +19,25 @@
 
 ---
 
-## 🎨 Highlights
+## 📸 Panel Screenshots
 
-**SulgX Panel v2.0.0 — server management, one dashboard for everything**
+Real screenshots of the v2.0.0 panel (the inbound name is redacted):
 
-![SulgX Panel v2.0.0 — Server Management](docs/posters/poster-1-dashboard.jpg)
+**Login — one password, bilingual panel**
 
-**Multi-protocol — VLESS, VMess, Trojan, Shadowsocks, WEB, MTProto, SOCKS5, HTTP**
+![Login](docs/screenshots/login.png)
 
-![Multi-Protocol](docs/posters/poster-2-protocols.jpg)
+**Dashboard — traffic, requests, uptime, CPU and memory, protocol counts**
 
-**Telegram bot — MTProto & WEB proxies, managed from the panel**
+![Dashboard](docs/screenshots/dashboard.png)
 
-![Telegram Bot](docs/posters/poster-3-telegram.jpg)
+**Inbounds — inbounds table, proxy lines and listener status (inbound name redacted)**
 
-**Live monitoring — traffic and volume counters, online users, three themes**
+![Inbounds](docs/screenshots/inbounds.png)
 
-![Live Monitoring](docs/posters/poster-4-monitoring.jpg)
+**Telegram — bot settings (bot not configured)**
+
+![Telegram](docs/screenshots/telegram.png)
 
 ---
 
@@ -181,7 +183,7 @@ All platforms listed below support **WebSocket**, can deploy directly from a **D
 | `.dockerignore` / `.gitignore` | **Ignore rules** – keeps logs, caches, and the database out of version control. |
 | `static/fonts/` | **Bundled fonts** – panel fonts. |
 | `img/` | **Logo** – the SulgX logo shown above. |
-| `docs/posters/` | **Posters** – the promotional posters shown above. |
+| `docs/screenshots/` | **Panel screenshots** – the real screenshots shown above. |
 | `README-fa.md` | **Persian version** of this README. |
 
 ---

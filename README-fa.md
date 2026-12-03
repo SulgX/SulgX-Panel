@@ -19,23 +19,25 @@
 
 ---
 
-## 🎨 نگاه کلی
+## 📸 تصاویر پنل
 
-**پنل SulgX نسخهٔ ۲٫۰٫۰ — مدیریت سرور، یک داشبورد برای همه‌چیز**
+تصاویر واقعی از پنل نسخهٔ ۲٫۰٫۰ (نام اینباند پنهان شده است):
 
-![SulgX Panel v2.0.0 — Server Management](docs/posters/poster-1-dashboard.jpg)
+**صفحهٔ ورود — یک رمز عبور، پنل دوزبانه**
 
-**چندپروتکله — VLESS، VMess، Trojan، Shadowsocks، WEB، MTProto، SOCKS5، HTTP**
+![Login](docs/screenshots/login.png)
 
-![Multi-Protocol](docs/posters/poster-2-protocols.jpg)
+**داشبورد — ترافیک، درخواست‌ها، زمان فعالیت، CPU و حافظه، شمار پروتکل‌ها**
 
-**ربات تلگرام — پروکسی‌های MTProto و WEB، مدیریت‌شده از پنل**
+![Dashboard](docs/screenshots/dashboard.png)
 
-![Telegram Bot](docs/posters/poster-3-telegram.jpg)
+**اینباندها — جدول اینباندها، خطوط پروکسی و وضعیت شنونده‌ها (نام اینباند پنهان شده است)**
 
-**پایش زنده — شمارنده‌های ترافیک و حجم، کاربران آنلاین، سه تم**
+![Inbounds](docs/screenshots/inbounds.png)
 
-![Live Monitoring](docs/posters/poster-4-monitoring.jpg)
+**تلگرام — تنظیمات ربات (ربات پیکربندی نشده است)**
+
+![Telegram](docs/screenshots/telegram.png)
 
 ---
 
@@ -181,7 +183,7 @@
 | `.dockerignore` / `.gitignore` | **قوانین نادیده‌گرفتن** – لاگ‌ها، کش و پایگاه داده را از کنترل نسخه دور نگه می‌دارند. |
 | `static/fonts/` | **فونت‌های داخلی** – فونت‌های پنل. |
 | `img/` | **لوگو** – لوگوی SulgX که در بالای صفحه دیده می‌شود. |
-| `docs/posters/` | **پوسترها** – پوسترهای تبلیغاتی که در بالا آمده‌اند. |
+| `docs/screenshots/` | **تصاویر پنل** – تصاویر واقعی که در بالا آمده‌اند. |
 | `README.md` | **نسخهٔ انگلیسی** این README. |
 
 ---
